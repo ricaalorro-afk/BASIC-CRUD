@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">CrudApplication</string>
+    <string name="login">Login</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="signup_prompt">Don\'t have an account? Sign Up</string>
+</resources>

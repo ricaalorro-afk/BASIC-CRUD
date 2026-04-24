@@ -1,0 +1,93 @@
+<html>
+<head>
+<title>UserAdapter.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #2aacb8;}
+.s4 { color: #7a7e85;}
+.s5 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+UserAdapter.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">crudapplication</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">android</span><span class="s2">.</span><span class="s1">content</span><span class="s2">.</span><span class="s1">Context</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">android</span><span class="s2">.</span><span class="s1">content</span><span class="s2">.</span><span class="s1">Intent</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">android</span><span class="s2">.</span><span class="s1">view</span><span class="s2">.</span><span class="s1">LayoutInflater</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">android</span><span class="s2">.</span><span class="s1">view</span><span class="s2">.</span><span class="s1">View</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">android</span><span class="s2">.</span><span class="s1">view</span><span class="s2">.</span><span class="s1">ViewGroup</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">android</span><span class="s2">.</span><span class="s1">widget</span><span class="s2">.</span><span class="s1">ArrayAdapter</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">android</span><span class="s2">.</span><span class="s1">widget</span><span class="s2">.</span><span class="s1">Button</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">android</span><span class="s2">.</span><span class="s1">widget</span><span class="s2">.</span><span class="s1">TextView</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">android</span><span class="s2">.</span><span class="s1">widget</span><span class="s2">.</span><span class="s1">Toast</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">androidx</span><span class="s2">.</span><span class="s1">annotation</span><span class="s2">.</span><span class="s1">NonNull</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">androidx</span><span class="s2">.</span><span class="s1">annotation</span><span class="s2">.</span><span class="s1">Nullable</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">ArrayList</span><span class="s2">;</span>
+
+<span class="s0">public class </span><span class="s1">UserAdapter </span><span class="s0">extends </span><span class="s1">ArrayAdapter</span><span class="s2">&lt;</span><span class="s1">PersonalInfo</span><span class="s2">&gt; {</span>
+
+    <span class="s0">private final </span><span class="s1">Context context</span><span class="s2">;</span>
+    <span class="s0">private final </span><span class="s1">ArrayList</span><span class="s2">&lt;</span><span class="s1">PersonalInfo</span><span class="s2">&gt; </span><span class="s1">users</span><span class="s2">;</span>
+
+    <span class="s0">public </span><span class="s1">UserAdapter</span><span class="s2">(</span><span class="s1">Context context</span><span class="s2">, </span><span class="s1">ArrayList</span><span class="s2">&lt;</span><span class="s1">PersonalInfo</span><span class="s2">&gt; </span><span class="s1">users</span><span class="s2">){</span>
+        <span class="s0">super</span><span class="s2">(</span><span class="s1">context</span><span class="s2">, </span><span class="s3">0</span><span class="s2">, </span><span class="s1">users</span><span class="s2">);</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">context </span><span class="s2">= </span><span class="s1">context</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">users </span><span class="s2">= </span><span class="s1">users</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s1">@NonNull</span>
+    <span class="s1">@Override</span>
+    <span class="s0">public </span><span class="s1">View getView</span><span class="s2">(</span><span class="s0">int </span><span class="s1">position</span><span class="s2">, </span><span class="s1">@Nullable View convertView</span><span class="s2">, </span><span class="s1">@NonNull ViewGroup parent</span><span class="s2">){</span>
+        <span class="s0">if</span><span class="s2">(</span><span class="s1">convertView </span><span class="s2">== </span><span class="s0">null</span><span class="s2">){</span>
+            <span class="s1">convertView </span><span class="s2">= </span><span class="s1">LayoutInflater</span><span class="s2">.</span><span class="s1">from</span><span class="s2">(</span><span class="s1">context</span><span class="s2">)</span>
+                    <span class="s2">.</span><span class="s1">inflate</span><span class="s2">(</span><span class="s1">R</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.</span><span class="s1">list_item_personal_info</span><span class="s2">, </span><span class="s1">parent</span><span class="s2">, </span><span class="s0">false</span><span class="s2">);</span>
+        <span class="s2">}</span>
+
+        <span class="s4">// Get user data for this row</span>
+        <span class="s1">PersonalInfo user </span><span class="s2">= </span><span class="s1">users</span><span class="s2">.</span><span class="s1">get</span><span class="s2">(</span><span class="s1">position</span><span class="s2">);</span>
+
+        <span class="s4">// Find views</span>
+        <span class="s1">TextView nameTv </span><span class="s2">= </span><span class="s1">convertView</span><span class="s2">.</span><span class="s1">findViewById</span><span class="s2">(</span><span class="s1">R</span><span class="s2">.</span><span class="s1">id</span><span class="s2">.</span><span class="s1">nameTv</span><span class="s2">);</span>
+        <span class="s1">TextView emailTv </span><span class="s2">= </span><span class="s1">convertView</span><span class="s2">.</span><span class="s1">findViewById</span><span class="s2">(</span><span class="s1">R</span><span class="s2">.</span><span class="s1">id</span><span class="s2">.</span><span class="s1">emailTv</span><span class="s2">);</span>
+        <span class="s1">TextView phoneTv </span><span class="s2">= </span><span class="s1">convertView</span><span class="s2">.</span><span class="s1">findViewById</span><span class="s2">(</span><span class="s1">R</span><span class="s2">.</span><span class="s1">id</span><span class="s2">.</span><span class="s1">phoneTv</span><span class="s2">);</span>
+        <span class="s1">Button editBtn </span><span class="s2">= </span><span class="s1">convertView</span><span class="s2">.</span><span class="s1">findViewById</span><span class="s2">(</span><span class="s1">R</span><span class="s2">.</span><span class="s1">id</span><span class="s2">.</span><span class="s1">editBtn</span><span class="s2">);</span>
+        <span class="s1">Button deleteBtn </span><span class="s2">= </span><span class="s1">convertView</span><span class="s2">.</span><span class="s1">findViewById</span><span class="s2">(</span><span class="s1">R</span><span class="s2">.</span><span class="s1">id</span><span class="s2">.</span><span class="s1">deleteBtn</span><span class="s2">);</span>
+
+        <span class="s4">// Set data</span>
+        <span class="s1">nameTv</span><span class="s2">.</span><span class="s1">setText</span><span class="s2">(</span><span class="s1">user</span><span class="s2">.</span><span class="s1">getName</span><span class="s2">());</span>
+        <span class="s1">emailTv</span><span class="s2">.</span><span class="s1">setText</span><span class="s2">(</span><span class="s1">user</span><span class="s2">.</span><span class="s1">getEmail</span><span class="s2">());</span>
+        <span class="s1">phoneTv</span><span class="s2">.</span><span class="s1">setText</span><span class="s2">(</span><span class="s1">user</span><span class="s2">.</span><span class="s1">getPhone</span><span class="s2">());</span>
+
+        <span class="s4">// Edit button click</span>
+        <span class="s1">editBtn</span><span class="s2">.</span><span class="s1">setOnClickListener</span><span class="s2">(</span><span class="s1">v -&gt; </span><span class="s2">{</span>
+            <span class="s1">Intent intent </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Intent</span><span class="s2">(</span><span class="s1">context</span><span class="s2">, </span><span class="s1">AddEditActivity</span><span class="s2">.</span><span class="s0">class</span><span class="s2">);</span>
+            <span class="s1">intent</span><span class="s2">.</span><span class="s1">putExtra</span><span class="s2">(</span><span class="s5">&quot;userId&quot;</span><span class="s2">, </span><span class="s1">user</span><span class="s2">.</span><span class="s1">getId</span><span class="s2">());</span>
+            <span class="s1">context</span><span class="s2">.</span><span class="s1">startActivity</span><span class="s2">(</span><span class="s1">intent</span><span class="s2">);</span>
+        <span class="s2">});</span>
+
+        <span class="s4">// Delete button click</span>
+        <span class="s1">deleteBtn</span><span class="s2">.</span><span class="s1">setOnClickListener</span><span class="s2">(</span><span class="s1">v -&gt; </span><span class="s2">{</span>
+            <span class="s0">try </span><span class="s2">(</span><span class="s1">DatabaseHelper db </span><span class="s2">= </span><span class="s0">new </span><span class="s1">DatabaseHelper</span><span class="s2">(</span><span class="s1">context</span><span class="s2">)) {</span>
+                <span class="s0">if </span><span class="s2">(</span><span class="s1">db</span><span class="s2">.</span><span class="s1">deleteUser</span><span class="s2">(</span><span class="s1">user</span><span class="s2">.</span><span class="s1">getId</span><span class="s2">())) {</span>
+                    <span class="s1">Toast</span><span class="s2">.</span><span class="s1">makeText</span><span class="s2">(</span><span class="s1">context</span><span class="s2">, </span><span class="s5">&quot;User deleted&quot;</span><span class="s2">, </span><span class="s1">Toast</span><span class="s2">.</span><span class="s1">LENGTH_SHORT</span><span class="s2">).</span><span class="s1">show</span><span class="s2">();</span>
+                    <span class="s1">users</span><span class="s2">.</span><span class="s1">remove</span><span class="s2">(</span><span class="s1">position</span><span class="s2">);</span>
+                    <span class="s1">notifyDataSetChanged</span><span class="s2">();</span>
+                <span class="s2">}</span>
+            <span class="s2">}</span>
+        <span class="s2">});</span>
+
+        <span class="s0">return </span><span class="s1">convertView</span><span class="s2">;</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>
